@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Lanterns 🏮</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="wrapper">
+    <!-- GAME CANVAS SIDE -->
+    <div id="game-side">
+      <canvas id="gameCanvas"></canvas>
+
+      <!-- UI Overlays -->
+      <div id="title-overlay">
+        <h1>浮灯</h1>
+        <p>Floating Lanterns</p>
+      </div>
+
+      <div id="hint">Click the lake to release a lantern</div>
+
+      <!-- Controls -->
+      <div id="controls">
+        <button id="muteBtn" title="Toggle Sound">
+          <svg id="soundOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="soundOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button id="rainBtn" title="Toggle Rain">🌧️</button>
+        <button id="fireflyBtn" title="More Fireflies">✨</button>
+        <button id="clearBtn" title="Clear Lanterns">🌊</button>
+      </div>
+    </div>
+
+    <!-- UI PREVIEW SIDE -->
+    <div id="ui-side">
+      <div id="ui-panel">
+        <div class="ui-header">
+          <div class="ui-dot red"></div>
+          <div class="ui-dot yellow"></div>
+          <div class="ui-dot green"></div>
+          <span class="ui-title">Floating Lanterns — UI Guide</span>
+        </div>
+
+        <div class="ui-section">
+          <h3>🎮 How to Play</h3>
+          <div class="ui-card interaction">
+            <div class="ui-row">
+              <span class="badge click">Click</span>
+              <span>Release a lantern on the lake</span>
+            </div>
+            <div class="ui-row">
+              <span class="badge click">Click near lantern</span>
+              <span>Gently nudge it away</span>
+            </div>
+            <div class="ui-row">
+              <span class="badge touch">Touch</span>
+              <span>Fully touch-enabled</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-section">
+          <h3>🎛️ Controls</h3>
+          <div class="ui-controls-grid">
+            <div class="ctrl-item">
+              <div class="ctrl-icon">🔊</div>
+              <div class="ctrl-label">Mute / Unmute ambient sound</div>
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-icon">🌧️</div>
+              <div class="ctrl-label">Toggle rain mode</div>
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-icon">✨</div>
+              <div class="ctrl-label">More fireflies mode</div>
+            </div>
+            <div class="ctrl-item">
+              <div class="ctrl-icon">🌊</div>
+              <div class="ctrl-label">Clear all lanterns</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-section">
+          <h3>🏮 Lantern Colors</h3>
+          <div class="lantern-palette">
+            <div class="lp-swatch" style="background: radial-gradient(circle, #ffcc44, #ff6600);">
+              <span>Amber</span>
+            </div>
+            <div class="lp-swatch" style="background: radial-gradient(circle, #ff8888, #cc2244);">
+              <span>Rose</span>
+            </div>
+            <div class="lp-swatch" style="background: radial-gradient(circle, #aaddff, #4466cc);">
+              <span>Moon</span>
+            </div>
+            <div class="lp-swatch" style="background: radial-gradient(circle, #aaffcc, #22aa66);">
+              <span>Jade</span>
+            </div>
+            <div class="lp-swatch" style="background: radial-gradient(circle, #ffddaa, #dd8844);">
+              <span>Peach</span>
+            </div>
+          </div>
+          <p class="ui-note">Colors are assigned randomly each time you release a lantern.</p>
+        </div>
+
+        <div class="ui-section">
+          <h3>🌙 Environment</h3>
+          <div class="env-list">
+            <div class="env-item">
+              <div class="env-dot" style="background:#ffffcc;box-shadow:0 0 6px #ffffcc"></div>
+              <div>
+                <strong>Moon</strong>
+                <p>Drifts slowly across the sky with a water reflection</p>
+              </div>
+            </div>
+            <div class="env-item">
+              <div class="env-dot" style="background:#fff;box-shadow:0 0 4px #fff"></div>
+              <div>
+                <strong>Stars</strong>
+                <p>Twinkle subtly in the night sky</p>
+              </div>
+            </div>
+            <div class="env-item">
+              <div class="env-dot" style="background:#88ffaa;box-shadow:0 0 8px #88ffaa"></div>
+              <div>
+                <strong>Fireflies</strong>
+                <p>Wander and pulse with a soft bioluminescent glow</p>
+              </div>
+            </div>
+            <div class="env-item">
+              <div class="env-dot" style="background:#4488cc;box-shadow:0 0 4px #4488cc"></div>
+              <div>
+                <strong>Ripples</strong>
+                <p>Emanate from each newly placed lantern</p>
+              </div>
+            </div>
+            <div class="env-item">
+              <div class="env-dot" style="background:#aaccff;box-shadow:0 0 4px #aaccff"></div>
+              <div>
+                <strong>Wind</strong>
+                <p>Shifts every few seconds, gently steering lanterns</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-section">
+          <h3>💡 Design Notes</h3>
+          <div class="design-note">
+            <p>This experience is intentionally <em>goalless</em>. No score, no timer, no failure state. Just the quiet ritual of releasing light onto still water.</p>
+            <p>Inspired by the Tōrō Nagashi tradition — floating paper lanterns on water to guide the spirits of the departed.</p>
+          </div>
+        </div>
+
+        <div class="ui-footer">
+          <span>Built with Canvas API · Vanilla JS · No libraries</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
